@@ -115,7 +115,7 @@ class DiffusionCLIP(object):
                 for m in range(M): # multiplicty of latents
                 #fix random seed
                     rng_index = np.random.randint(0, len(train_dataset))
-                    while rng_index != step:
+                    while len(train_dataset) > 1 and rng_index == step:
                         rng_index = np.random.randint(0, len(train_dataset))
                     
                     img2_path = train_dataset.image_paths[rng_index]
